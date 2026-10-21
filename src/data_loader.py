@@ -43,7 +43,7 @@ def get_open_meteo_data(lat: float, lon: float, start_date: pd.Timestamp, end_da
     data = response.json()
     
     df_weather = pd.DataFrame(data['hourly'])
-    # Zeitumstellung
+    # Um fehler bei Zeitumstellung zu vermeiden
     df_weather['time'] = pd.to_datetime(df_weather['time']).dt.tz_localize(
         'Europe/Berlin', ambiguous='NaT', nonexistent='shift_forward'
     )
@@ -51,13 +51,12 @@ def get_open_meteo_data(lat: float, lon: float, start_date: pd.Timestamp, end_da
     return df_weather
 
 def load_combined_raw_data(days_back: int = 90) -> pd.DataFrame:
-    # Zeitzonen
     end = pd.Timestamp.now(tz='UTC').floor('D')
     start = end - pd.Timedelta(days=days_back)
     
     print(f'Lade Daten von {start.date()} bis {end.date()}...')
     df = get_entsoe_data(start, end)
-    
+    # Wetterdaten für SH und Bayern
     df_wind = get_open_meteo_data(lat=54.3, lon=9.1, start_date=start, end_date=end)
     df_solar = get_open_meteo_data(lat=48.8, lon=11.5, start_date=start, end_date=end)
     
