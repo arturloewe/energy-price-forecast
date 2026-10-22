@@ -54,7 +54,7 @@ def load_combined_raw_data(days_back: int = 90) -> pd.DataFrame:
     end = pd.Timestamp.now(tz='UTC').floor('D')
     start = end - pd.Timedelta(days=days_back)
     
-    print(f'Lade Daten von {start.date()} bis {end.date()}...')
+    print(f'Lade Daten von {start.date()} bis {end.date()}.')
     df = get_entsoe_data(start, end)
     # Wetterdaten für SH und Bayern
     df_wind = get_open_meteo_data(lat=54.3, lon=9.1, start_date=start, end_date=end)
