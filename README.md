@@ -1,8 +1,5 @@
 # Analysis and Forecasting of DE/LU Day-Ahead Electricity Prices
 
-An empirical investigation of fundamental drivers in the DE/LU day-ahead electricity market.
-
-## Objective
 This project examines price formation in the DE/LU bidding zone. The goal is to quantify the impact of variable renewable energy generation and residual load on hourly spot prices (merit-order effect) using fundamental market data.
 
 ## Key Concepts Covered
