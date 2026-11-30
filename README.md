@@ -1,9 +1,9 @@
 # Analysis and Forecasting of DE/LU Day-Ahead Electricity Prices
 
-This project examines price formation in the DE/LU bidding zone. The goal is to quantify the impact of variable renewable energy generation and residual load on hourly spot prices (merit-order effect) using fundamental market data.
+> [!NOTE]
+> **Work in Progress:** This project is currently under development.
 
-## Work in Progress:
-* This project is currently under development.
+This project examines price formation in the DE/LU bidding zone. The goal is to quantify the impact of variable renewable energy generation and residual load on hourly spot prices (merit-order effect) using fundamental market data.
 
 ## Key Concepts Covered
 * Merit-order effect and supply curve dynamics
