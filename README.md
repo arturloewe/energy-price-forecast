@@ -2,6 +2,8 @@
 
 This project examines price formation in the DE/LU bidding zone. The goal is to quantify the impact of variable renewable energy generation and residual load on hourly spot prices (merit-order effect) using fundamental market data.
 
+## Work in Progress:** This project is currently under development.
+
 ## Key Concepts Covered
 * Merit-order effect and supply curve dynamics
 * Non-linear impact of residual load on price spikes and negative prices
