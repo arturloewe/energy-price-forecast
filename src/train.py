@@ -5,10 +5,8 @@ from .data_loader import load_combined_raw_data
 from .features import create_market_features
 
 def train_day_ahead_model(days_back: int = 90):
-    print('Lade Rohdaten.')
     df_raw = load_combined_raw_data(days_back=days_back)
     
-    print('Erstelle Features.')
     df = create_market_features(df_raw)
     
     target = 'price_eur_mwh'
@@ -22,7 +20,7 @@ def train_day_ahead_model(days_back: int = 90):
     X_train, y_train = train_df[features], train_df[target]
     X_test, y_test = test_df[features], test_df[target]
     
-    print(f'Trainingsdaten: {len(X_train)} Stunden, Testdaten: {len(X_test)} Stunden')
+    print(f'Trainingsdaten: {len(X_train)} 15_min_Intervalle, Testdaten: {len(X_test)} 15_min_Intervalle')
     
     model = xgb.XGBRegressor(
         n_estimators=200,

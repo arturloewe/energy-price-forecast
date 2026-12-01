@@ -21,8 +21,8 @@ def create_market_features(df: pd.DataFrame) -> pd.DataFrame:
     df['is_peak_hour'] = ((df['hour'] >= 8) & (df['hour'] < 20) & (df['is_weekend'] == 0)).astype(int)
 
     if 'price_eur_mwh' in df.columns:
-        df['price_lag_24h'] = df['price_eur_mwh'].shift(24)
-        df['price_lag_168h'] = df['price_eur_mwh'].shift(168)
-        df['price_rolling_mean_24h'] = df['price_eur_mwh'].shift(1).rolling(window=24).mean()
+        df['price_lag_24h'] = df['price_eur_mwh'].shift(96)
+        df['price_lag_168h'] = df['price_eur_mwh'].shift(672)
+        df['price_rolling_mean_24h'] = df['price_eur_mwh'].shift(1).rolling(window=96).mean()
 
     return df.dropna()
