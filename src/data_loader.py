@@ -54,7 +54,6 @@ def load_combined_raw_data(days_back: int = 90) -> pd.DataFrame:
     end = pd.Timestamp.now(tz='UTC').floor('D')
     start = end - pd.Timedelta(days=days_back)
     
-    print(f'Lade Daten von {start.date()} bis {end.date()}.')
     df = get_entsoe_data(start, end)
     # Wetterdaten für SH und Bayern
     df_wind = get_open_meteo_data(lat=54.3, lon=9.1, start_date=start, end_date=end)
@@ -63,7 +62,10 @@ def load_combined_raw_data(days_back: int = 90) -> pd.DataFrame:
     df_wind.index = df_wind.index.tz_convert(df.index.tz)
     df_solar.index = df_solar.index.tz_convert(df.index.tz)
     
-    df['wind_speed_100m_north'] = df_wind['wind_speed_100m']
-    df['solar_irradiance_south'] = df_solar['global_tilted_irradiance']
+    wind_aligned = df_wind['wind_speed_100m'].reindex(df.index).interpolate(method='time')
+    solar_aligned = df_solar['global_tilted_irradiance'].reindex(df.index).interpolate(method='time')
+
+    df['wind_speed_100m_north'] = wind_aligned
+    df['solar_irradiance_south'] = solar_aligned
     
     return df
